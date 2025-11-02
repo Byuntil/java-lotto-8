@@ -3,6 +3,8 @@ package lotto.model;
 import lotto.model.exception.ModelErrorMessage;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.List;
 import java.util.stream.IntStream;
@@ -33,5 +35,18 @@ class LottoTest {
         assertThatIllegalArgumentException()
                 .isThrownBy(() -> Lotto.of(numbers))
                 .withMessage(ModelErrorMessage.NUMBER_DUPLICATED.getMessage());
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {0, 46})
+    @DisplayName("로또 번호가 " + LottoFeature.MIN_NUMBER + "보다 크고" + LottoFeature.MAX_NUMBER + "작지 않으면 예외가 발생한다")
+    void fail_lottoNumbersOutOfRangeTest(int number) {
+        // given
+        List<Integer> numbers = List.of(number, 1, 2, 3, 4, 5);
+        // when
+        // then
+        assertThatIllegalArgumentException()
+                .isThrownBy(() -> Lotto.of(numbers))
+                .withMessage(ModelErrorMessage.OUT_OF_LOTTO_NUMBER_RANGE.getMessage());
     }
 }
