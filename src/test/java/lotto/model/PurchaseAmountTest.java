@@ -1,7 +1,6 @@
 package lotto.model;
 
 import lotto.model.exception.ModelErrorMessage;
-import lotto.model.exception.ModelException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -27,8 +26,8 @@ class PurchaseAmountTest {
     @DisplayName("금액이 양의 정수가 아닐 때 예외를 던진다")
     void fail_validatePurchaseAmountTest(int value) {
         assertThatThrownBy(() -> PurchaseAmount.of(value))
-                .isInstanceOf(ModelException.class)
-                .hasMessage(ModelErrorMessage.NOT_POSITIVE_INTEGER.getValue());
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage(ModelErrorMessage.NOT_POSITIVE_INTEGER.getMessage());
     }
 
     @Test
@@ -38,8 +37,8 @@ class PurchaseAmountTest {
         int value = LottoFeature.PRICE + 1;
         // when
         assertThatThrownBy(() -> PurchaseAmount.of(value))
-                .isInstanceOf(ModelException.class)
-                .hasMessage(ModelErrorMessage.NOT_DIVISIBLE_BY_LOTTO_PRICE.getValue());
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage(ModelErrorMessage.NOT_DIVISIBLE_BY_LOTTO_PRICE.getMessage());
     }
 
     @Test

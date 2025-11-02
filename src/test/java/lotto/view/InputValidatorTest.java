@@ -1,7 +1,6 @@
 package lotto.view;
 
 import lotto.view.exception.InputErrorMessages;
-import lotto.view.exception.InputException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -31,8 +30,8 @@ class InputValidatorTest {
         // when
         // then
         assertThatThrownBy(() -> InputValidator.validateBlankValue(number))
-                .isInstanceOf(InputException.class)
-                .hasMessage(InputErrorMessages.BLANK_VALUE.getValue())
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage(InputErrorMessages.BLANK_VALUE.getMessage())
         ;
     }
 
@@ -42,7 +41,7 @@ class InputValidatorTest {
     void fail_inputBlankValueTest(String blankValue) {
         assertThatThrownBy(() -> InputValidator.validateBlankValue(blankValue))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(InputErrorMessages.BLANK_VALUE.getValue());
+                .hasMessage(InputErrorMessages.BLANK_VALUE.getMessage());
     }
 
 }

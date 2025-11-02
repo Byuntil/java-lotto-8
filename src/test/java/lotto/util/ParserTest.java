@@ -1,7 +1,6 @@
 package lotto.util;
 
 import lotto.util.exception.UtilErrorMessage;
-import lotto.util.exception.UtilException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -36,7 +35,7 @@ class ParserTest {
     @DisplayName("문자열이 숫자가 아닐때 예외를 던진다")
     void fail_parseStringToIntegerTest(String value) {
         assertThatThrownBy(() -> parser.parseStringToInteger(value))
-                .isInstanceOf(UtilException.class)
-                .hasMessage(UtilErrorMessage.NOT_NUMBER.getValue());
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage(UtilErrorMessage.NOT_NUMBER.getMessage());
     }
 }

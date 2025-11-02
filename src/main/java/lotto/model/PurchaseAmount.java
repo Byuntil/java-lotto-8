@@ -1,7 +1,6 @@
 package lotto.model;
 
 import lotto.model.exception.ModelErrorMessage;
-import lotto.model.exception.ModelException;
 
 public record PurchaseAmount(int purchaseAmount) {
 
@@ -24,12 +23,12 @@ public record PurchaseAmount(int purchaseAmount) {
 
     private void validatePositive(final int amount) {
         if (amount <= 0)
-            throw new ModelException(ModelErrorMessage.NOT_POSITIVE_INTEGER);
+            throw new IllegalArgumentException(ModelErrorMessage.NOT_POSITIVE_INTEGER.getMessage());
 
     }
 
     private void validateUnit(final int amount) {
         if (amount % LottoFeature.PRICE != 0)
-            throw new ModelException(ModelErrorMessage.NOT_DIVISIBLE_BY_LOTTO_PRICE);
+            throw new IllegalArgumentException(ModelErrorMessage.NOT_DIVISIBLE_BY_LOTTO_PRICE.getMessage());
     }
 }
