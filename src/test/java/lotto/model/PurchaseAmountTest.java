@@ -7,7 +7,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
 class PurchaseAmountTest {
     @Test
@@ -25,9 +25,9 @@ class PurchaseAmountTest {
     @ValueSource(ints = {-1, 0})
     @DisplayName("금액이 양의 정수가 아닐 때 예외를 던진다")
     void fail_validatePurchaseAmountTest(int value) {
-        assertThatThrownBy(() -> PurchaseAmount.of(value))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(ModelErrorMessage.NOT_POSITIVE_INTEGER.getMessage());
+        assertThatIllegalArgumentException()
+                .isThrownBy(() -> PurchaseAmount.of(value))
+                .withMessage(ModelErrorMessage.NOT_POSITIVE_INTEGER.getMessage());
     }
 
     @Test
@@ -36,9 +36,9 @@ class PurchaseAmountTest {
         // given
         int value = LottoFeature.PRICE + 1;
         // when
-        assertThatThrownBy(() -> PurchaseAmount.of(value))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(ModelErrorMessage.NOT_DIVISIBLE_BY_LOTTO_PRICE.getMessage());
+        assertThatIllegalArgumentException()
+                .isThrownBy(() -> PurchaseAmount.of(value))
+                .withMessage(ModelErrorMessage.NOT_DIVISIBLE_BY_LOTTO_PRICE.getMessage());
     }
 
     @Test

@@ -8,7 +8,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
 class ParserTest {
 
@@ -34,8 +34,8 @@ class ParserTest {
     @ValueSource(strings = {"a", ";"})
     @DisplayName("문자열이 숫자가 아닐때 예외를 던진다")
     void fail_parseStringToIntegerTest(String value) {
-        assertThatThrownBy(() -> parser.parseStringToInteger(value))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(UtilErrorMessage.NOT_NUMBER.getMessage());
+        assertThatIllegalArgumentException()
+                .isThrownBy(() -> parser.parseStringToInteger(value))
+                .withMessage(UtilErrorMessage.NOT_NUMBER.getMessage());
     }
 }

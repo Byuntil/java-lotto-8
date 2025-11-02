@@ -7,7 +7,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.assertj.core.api.Assertions.assertThatCode;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
 class InputValidatorTest {
 
@@ -29,9 +29,9 @@ class InputValidatorTest {
         String number = null;
         // when
         // then
-        assertThatThrownBy(() -> InputValidator.validateBlankValue(number))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(InputErrorMessages.BLANK_VALUE.getMessage())
+        assertThatIllegalArgumentException()
+                .isThrownBy(() -> InputValidator.validateBlankValue(number))
+                .withMessage(InputErrorMessages.BLANK_VALUE.getMessage())
         ;
     }
 
@@ -39,9 +39,9 @@ class InputValidatorTest {
     @ValueSource(strings = {"", " "})
     @DisplayName("빈 문자열을 입력하면 예외가 발생한다")
     void fail_inputBlankValueTest(String blankValue) {
-        assertThatThrownBy(() -> InputValidator.validateBlankValue(blankValue))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(InputErrorMessages.BLANK_VALUE.getMessage());
+        assertThatIllegalArgumentException()
+                .isThrownBy(() -> InputValidator.validateBlankValue(blankValue))
+                .withMessage(InputErrorMessages.BLANK_VALUE.getMessage());
     }
 
 }
