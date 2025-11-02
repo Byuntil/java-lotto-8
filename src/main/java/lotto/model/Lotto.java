@@ -9,11 +9,15 @@ public class Lotto {
 
     private Lotto(List<Integer> numbers) {
         validate(numbers);
-        this.numbers = numbers;
+        this.numbers = List.copyOf(numbers);
     }
 
     public static Lotto of(final List<Integer> numbers) {
         return new Lotto(numbers);
+    }
+
+    public List<Integer> getNumbers() {
+        return numbers;
     }
 
     private void validate(List<Integer> numbers) {
@@ -31,10 +35,5 @@ public class Lotto {
         if (numbers.stream().distinct().count() != LottoFeature.NUMBER_COUNT) {
             throw new IllegalArgumentException(ModelErrorMessage.NUMBER_DUPLICATED.getMessage());
         }
-    }
-
-    @Override
-    public String toString() {
-        return String.join(", ", numbers.toString());
     }
 }
