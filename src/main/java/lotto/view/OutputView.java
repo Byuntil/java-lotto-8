@@ -11,6 +11,10 @@ public class OutputView {
     public static final String RANK_COUNT_MESSAGE = " - %d개" + System.lineSeparator();
     public static final String TOTAL_RATE_OF_RETURN_MESSAGE = "총 수익률은 %.1f%%입니다.";
 
+    public static void printErrorMessage(final String message) {
+        System.out.println(message);
+    }
+
     public void printIssuedTickets(final LottosResponse lottosResponse) {
         System.out.printf(ISSUED_TICKETS_COUNT_MESSAGE, lottosResponse.getTicketCount());
         lottosResponse.tickets().forEach(System.out::println);
