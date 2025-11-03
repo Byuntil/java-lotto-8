@@ -26,8 +26,9 @@ public class LottoService {
 
     private List<Integer> pickRandomSortedNumbers() {
         List<Integer> numbers = RandomNumberPicker.pickRandomNumberInRange();
-        numbers.sort(Integer::compareTo);
-        return numbers;
+        return numbers.stream()
+                .sorted(Integer::compareTo)
+                .toList();
     }
 
     private Double getTotalWinningAmount(List<Rank> ranks) {
