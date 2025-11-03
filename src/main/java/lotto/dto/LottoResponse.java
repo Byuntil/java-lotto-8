@@ -1,6 +1,6 @@
 package lotto.dto;
 
-import lotto.model.Lotto;
+import lotto.model.lottonumber.Lotto;
 
 import java.util.List;
 

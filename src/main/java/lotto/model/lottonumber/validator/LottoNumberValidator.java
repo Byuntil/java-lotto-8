@@ -1,9 +1,9 @@
-package lotto.model.validator;
+package lotto.model.lottonumber.validator;
 
 import lotto.model.BonusNumber;
-import lotto.model.Lotto;
 import lotto.model.LottoFeature;
 import lotto.model.exception.ModelErrorMessage;
+import lotto.model.lottonumber.Lotto;
 
 import java.util.List;
 

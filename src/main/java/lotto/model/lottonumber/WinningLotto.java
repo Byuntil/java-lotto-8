@@ -1,6 +1,8 @@
-package lotto.model;
+package lotto.model.lottonumber;
 
-import lotto.model.validator.LottoNumberValidator;
+import lotto.model.BonusNumber;
+import lotto.model.Rank;
+import lotto.model.lottonumber.validator.LottoNumberValidator;
 
 import java.util.Arrays;
 

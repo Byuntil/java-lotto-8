@@ -1,5 +1,6 @@
-package lotto.model;
+package lotto.model.lottonumber;
 
+import lotto.model.LottoFeature;
 import lotto.model.exception.ModelErrorMessage;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

@@ -1,6 +1,10 @@
 package lotto.service;
 
-import lotto.model.*;
+import lotto.model.LottoFeature;
+import lotto.model.PurchaseAmount;
+import lotto.model.Rank;
+import lotto.model.lottonumber.Lotto;
+import lotto.model.lottonumber.WinningLotto;
 import lotto.util.RandomNumberPicker;
 
 import java.util.List;

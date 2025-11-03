@@ -1,5 +1,7 @@
-package lotto.model;
+package lotto.model.lottonumber;
 
+import lotto.model.BonusNumber;
+import lotto.model.Rank;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;

@@ -1,6 +1,10 @@
 package lotto.service;
 
-import lotto.model.*;
+import lotto.model.BonusNumber;
+import lotto.model.PurchaseAmount;
+import lotto.model.Rank;
+import lotto.model.lottonumber.Lotto;
+import lotto.model.lottonumber.WinningLotto;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
