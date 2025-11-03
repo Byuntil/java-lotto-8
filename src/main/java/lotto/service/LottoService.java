@@ -20,16 +20,24 @@ public class LottoService {
     }
 
     public double calculateRateOfReturn(final List<Rank> ranks) {
-        Double totalPrize = ranks.stream()
-                .filter(rank -> rank != Rank.NONE)
-                .map(Rank::getPrizeMoney)
-                .reduce(0.0, Double::sum);
-        return (totalPrize / (LottoFeature.PRICE * ranks.size())) * 100;
+        Double totalPrize = getTotalWinningAmount(ranks);
+        return getRateOfReturn(ranks, totalPrize);
     }
 
     private List<Integer> pickRandomSortedNumbers() {
         List<Integer> numbers = RandomNumberPicker.pickRandomNumberInRange();
         numbers.sort(Integer::compareTo);
         return numbers;
+    }
+
+    private Double getTotalWinningAmount(List<Rank> ranks) {
+        return ranks.stream()
+                .filter(rank -> rank != Rank.NONE)
+                .map(Rank::getPrizeMoney)
+                .reduce(0.0, Double::sum);
+    }
+
+    private double getRateOfReturn(List<Rank> ranks, Double totalPrize) {
+        return (totalPrize / (LottoFeature.PRICE * ranks.size())) * 100;
     }
 }
