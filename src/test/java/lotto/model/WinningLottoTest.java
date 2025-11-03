@@ -42,7 +42,7 @@ class WinningLottoTest {
         );
     }
 
-    @ParameterizedTest
+    @ParameterizedTest(name = "{0}")
     @MethodSource("provideLottoRankTestCases")
     @DisplayName("당첨 로또 등수 검증시")
     void success_winningLottoCheckRankTest(String description, List<Integer> userLottoNumbers, int bonusNumber, Rank expected) {

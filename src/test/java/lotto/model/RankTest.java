@@ -29,7 +29,7 @@ class RankTest {
         );
     }
 
-    @ParameterizedTest
+    @ParameterizedTest(name = "{0}")
     @MethodSource("provideRankTestCases")
     @DisplayName("랭크 matches")
     void success_rankMatchesTest(String description, Rank rank, int matchings, boolean isMatchingBonusNumber, boolean expected) {
