@@ -25,4 +25,15 @@ public enum Rank {
     public boolean matches(final int matchingCount, final boolean bonusNumber) {
         return prizeMoneyCalculator.apply(matchingCount, bonusNumber);
     }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(String.format("%d개 일치", matchingCount));
+        if (isMatchingBonusNumber) {
+            sb.append(", 보너스 볼 일치");
+        }
+        sb.append(String.format(" (%,d원)", prizeMoney));
+        return sb.toString();
+    }
 }
