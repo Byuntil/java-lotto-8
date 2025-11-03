@@ -13,17 +13,17 @@ public enum Rank {
     private final int matchingCount;
     private final boolean isMatchingBonusNumber;
     private final long prizeMoney;
-    private final BiFunction<Integer, Boolean, Boolean> prizeMoneyCalculator;
+    private final BiFunction<Integer, Boolean, Boolean> matchCondition;
 
-    Rank(int matchingCount, boolean isMatchingBonusNumber, long prizeMoney, BiFunction<Integer, Boolean, Boolean> prizeMoneyCalculator) {
+    Rank(int matchingCount, boolean isMatchingBonusNumber, long prizeMoney, BiFunction<Integer, Boolean, Boolean> matchCondition) {
         this.matchingCount = matchingCount;
         this.isMatchingBonusNumber = isMatchingBonusNumber;
         this.prizeMoney = prizeMoney;
-        this.prizeMoneyCalculator = prizeMoneyCalculator;
+        this.matchCondition = matchCondition;
     }
 
     public boolean matches(final int matchingCount, final boolean bonusNumber) {
-        return prizeMoneyCalculator.apply(matchingCount, bonusNumber);
+        return matchCondition.apply(matchingCount, bonusNumber);
     }
 
     public double getPrizeMoney() {
