@@ -4,8 +4,8 @@ import lotto.util.exception.UtilErrorMessage;
 
 import java.util.List;
 
-public class Parser {
-    public Integer parseStringToInteger(final String value) {
+public final class Parser {
+    public static Integer parseStringToInteger(final String value) {
         try {
             return Integer.parseInt(value);
         } catch (NumberFormatException e) {
@@ -13,9 +13,9 @@ public class Parser {
         }
     }
 
-    public List<Integer> parseWinningLottoNumber(final String rawLottoWinningNumber) {
+    public static List<Integer> parseWinningLottoNumber(final String rawLottoWinningNumber) {
         return Splitter.split(rawLottoWinningNumber).stream()
-                .map(this::parseStringToInteger)
+                .map(Parser::parseStringToInteger)
                 .toList();
     }
 }
