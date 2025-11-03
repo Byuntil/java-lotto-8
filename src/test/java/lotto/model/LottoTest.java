@@ -4,6 +4,7 @@ import lotto.model.exception.ModelErrorMessage;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.List;
@@ -49,6 +50,19 @@ class LottoTest {
         assertThatIllegalArgumentException()
                 .isThrownBy(() -> Lotto.of(numbers))
                 .withMessage(ModelErrorMessage.OUT_OF_LOTTO_NUMBER_RANGE.getMessage());
+    }
+
+    @ParameterizedTest
+    @CsvSource({"1, true", "2, false"})
+    @DisplayName("로또 번호에 어떤 번호가 포함되어있는지 boolean을 리턴한다")
+    void success_lottoNumberContainsNumberTest(int number, boolean expected) {
+        // given
+        List<Integer> numbers = List.of(1, 3, 4, 5, 6, 7);
+        Lotto lotto = Lotto.of(numbers);
+        // when
+        boolean contains = lotto.contains(number);
+        // then
+        assertThat(contains).isEqualTo(expected);
     }
 
     @Test

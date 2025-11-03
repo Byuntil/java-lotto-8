@@ -16,10 +16,6 @@ public class Lotto {
         return new Lotto(numbers);
     }
 
-    public List<Integer> getNumbers() {
-        return numbers;
-    }
-
     public boolean contains(final int number) {
         return numbers.contains(number);
     }
@@ -28,5 +24,9 @@ public class Lotto {
         return Math.toIntExact(userNumbers.stream()
                 .filter(this::contains)
                 .count());
+    }
+
+    public List<Integer> getNumbers() {
+        return numbers;
     }
 }
