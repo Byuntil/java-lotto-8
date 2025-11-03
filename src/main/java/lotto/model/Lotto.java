@@ -23,4 +23,10 @@ public class Lotto {
     public boolean contains(final int number) {
         return numbers.contains(number);
     }
+
+    public int getMatchedCount(final List<Integer> userNumbers) {
+        return Math.toIntExact(userNumbers.stream()
+                .filter(this::contains)
+                .count());
+    }
 }

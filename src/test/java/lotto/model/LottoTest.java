@@ -9,6 +9,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 import java.util.List;
 import java.util.stream.IntStream;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
 class LottoTest {
@@ -48,5 +49,18 @@ class LottoTest {
         assertThatIllegalArgumentException()
                 .isThrownBy(() -> Lotto.of(numbers))
                 .withMessage(ModelErrorMessage.OUT_OF_LOTTO_NUMBER_RANGE.getMessage());
+    }
+
+    @Test
+    @DisplayName("로또 번호와 다른 로또 번호와 일치하는 개수를 반환한다")
+    void success_getMatchCountTest() {
+        // given
+        List<Integer> numbers = List.of(1, 2, 3, 4, 5, 6);
+        List<Integer> matchNumbers = List.of(1, 2, 3, 4, 5, 7);
+        Lotto lotto = Lotto.of(numbers);
+        // when
+        int matchedCount = lotto.getMatchedCount(matchNumbers);
+        // then
+        assertThat(matchedCount).isEqualTo(5);
     }
 }
