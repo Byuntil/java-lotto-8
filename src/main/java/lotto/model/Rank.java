@@ -26,6 +26,10 @@ public enum Rank {
         return prizeMoneyCalculator.apply(matchingCount, bonusNumber);
     }
 
+    public double getPrizeMoney() {
+        return prizeMoney;
+    }
+
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();

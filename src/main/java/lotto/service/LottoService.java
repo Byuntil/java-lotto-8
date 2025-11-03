@@ -1,7 +1,6 @@
 package lotto.service;
 
-import lotto.model.Lotto;
-import lotto.model.PurchaseAmount;
+import lotto.model.*;
 import lotto.util.RandomNumberPicker;
 
 import java.util.List;
@@ -12,6 +11,20 @@ public class LottoService {
         return IntStream.range(0, purchaseAmount.calculateLottoAmount())
                 .mapToObj(i -> Lotto.of(pickRandomSortedNumbers()))
                 .toList();
+    }
+
+    public List<Rank> calculateRanks(final List<Lotto> userTicket, final WinningLotto winningLotto) {
+        return userTicket.stream()
+                .map(winningLotto::calculateRank)
+                .toList();
+    }
+
+    public double calculateRateOfReturn(final List<Rank> ranks) {
+        Double totalPrize = ranks.stream()
+                .filter(rank -> rank != Rank.NONE)
+                .map(Rank::getPrizeMoney)
+                .reduce(0.0, Double::sum);
+        return (totalPrize / (LottoFeature.PRICE * ranks.size())) * 100;
     }
 
     private List<Integer> pickRandomSortedNumbers() {
